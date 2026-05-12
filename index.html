@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вариант 25. Матричная игра LLM-инференса</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="page-header">
+    <div class="container">
+      <p class="eyebrow">Матричная игра с нулевой суммой</p>
+      <h1>Вариант 25: размещение LLM-инференса</h1>
+      <p class="lead">Локальный деплой против облачного API при стабильном спросе, вирусном росте и регуляторных ограничениях.</p>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="card wide" id="matrix-section">
+      <h2>1. Вербальная постановка и матрица</h2>
+      <p>
+        Игрок A — HR-tech стартап, максимизирующий годовой индекс рентабельности.
+        Игрок B — внешняя среда, которая в модели рассматривается как минимизирующий игрок.
+      </p>
+      <div id="matrix-table"></div>
+      <div class="note" id="matrix-explanation"></div>
+    </section>
+
+    <section class="card" id="dominance-section">
+      <h2>2. Анализ доминирования</h2>
+      <div id="dominance-output"></div>
+    </section>
+
+    <section class="card" id="saddle-section">
+      <h2>3. Проверка седловой точки</h2>
+      <div id="saddle-output"></div>
+    </section>
+
+    <section class="card wide" id="graph-section">
+      <h2>4. Графоаналитический метод</h2>
+      <p>
+        Переменная <strong>p</strong> — вероятность выбора локального деплоя игроком A.
+        На графике показаны функции выигрыша A при каждом сценарии B и нижняя огибающая.
+      </p>
+      <canvas id="payoff-canvas" width="920" height="520" aria-label="График функций выигрыша"></canvas>
+      <div id="graph-output" class="formula-box"></div>
+    </section>
+
+    <section class="card" id="mixed-section">
+      <h2>Оптимальные смешанные стратегии</h2>
+      <div id="mixed-output"></div>
+    </section>
+
+    <section class="card" id="simplex-section">
+      <h2>5. Симплекс-метод</h2>
+      <div id="simplex-output"></div>
+    </section>
+
+    <section class="card wide" id="brown-section">
+      <h2>Метод Брауна–Робинсона</h2>
+      <div class="control-row">
+        <label for="iterations">Количество итераций:</label>
+        <input id="iterations" type="number" min="8" max="10000" value="1000" step="1">
+        <button id="recalculate">Пересчитать</button>
+      </div>
+      <div id="brown-summary"></div>
+      <canvas id="brown-canvas" width="920" height="360" aria-label="Сходимость оценок метода Брауна-Робинсона"></canvas>
+      <div id="brown-table"></div>
+    </section>
+
+    <section class="card wide" id="comparison-section">
+      <h2>Сравнение результатов</h2>
+      <div id="comparison-output"></div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <div class="container">Веб-приложение работает локально и не использует внешние библиотеки.</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
